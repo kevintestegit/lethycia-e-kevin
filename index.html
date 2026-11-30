@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#a47764">
-  <meta name="description" content="Casamento de Lethycia e Kevin em 30 de janeiro de 2027. Confira a cerimônia, a recepção, os presentes e confirme sua presença.">
+  <meta name="description" content="Casamento de Lethycia e Kevin em 30 de janeiro de 2027. Confira a cerimônia, a recepção e a lista de presentes.">
   <title>Lethycia e Kevin · 30 de janeiro de 2027</title>
   <link rel="stylesheet" href="styles.css">
   <script src="gifts.js" defer></script>
@@ -23,7 +23,6 @@
       <a href="#cerimonia">Cerimônia</a>
       <a href="#recepcao">Recepção</a>
       <a href="#presentes">Lista de presentes</a>
-      <a href="#rsvp">Confirme sua presença</a>
     </nav>
   </div>
 
@@ -47,7 +46,7 @@
 
   <main id="conteudo" tabindex="-1">
     <div class="welcome container">
-      <p>Criamos esse site para compartilhar com vocês os detalhes da organização do nosso casamento. Estamos muito felizes e contamos com a presença de todos no nosso grande dia! Aqui vocês encontrarão também dicas para hospedagem, salão de beleza, trajes, estacionamento, etc. Ah, é importante também confirmar sua presença. Para isto contamos com sua ajuda clicando no menu “Confirme sua Presença” e preenchendo os dados necessários. Para nos presentear, escolha qualquer item da Lista de Casamento, seja um item de algum dos sites, lojas físicas, ou então vocês podem utilizar a opção de cotas. Fiquem à vontade! Aguardamos vocês no nosso grande dia!</p>
+      <p>Criamos esse site para compartilhar com vocês os detalhes da organização do nosso casamento. Estamos muito felizes e contamos com a presença de todos no nosso grande dia! Aqui vocês encontram as informações sobre a cerimônia, a recepção e a lista de presentes.</p>
     </div>
 
     <section class="countdown" aria-labelledby="countdown-title">
@@ -129,9 +128,7 @@
 
     <section class="section container gifts" id="presentes" tabindex="-1">
       <h2 class="section-title">Lista de presentes</h2>
-      <p class="gift-note">Escolha um presente abaixo. Os preços atualizados e o pagamento ficam no Casar.com.</p>
       <div class="gift-toolbar">
-        <a href="https://noivos.casar.com/lethycia-e-kevin#presentes">Abrir lista no Casar.com <span aria-hidden="true">↗</span></a>
         <label for="gift-sort" hidden>Ordenar lista por
           <select id="gift-sort">
             <option value="name">A–Z</option>
@@ -141,13 +138,7 @@
         </label>
       </div>
       <ul class="gift-grid" id="gift-list"></ul>
-      <button class="button button-outline" type="button" id="gift-more" hidden>Ver mais presentes</button>
-    </section>
-
-    <section class="section container rsvp" id="rsvp" tabindex="-1">
-      <h2 class="section-title">Confirme sua presença</h2>
-      <p>Preencha o formulário do nosso casamento no Casar.com para confirmar sua presença.</p>
-      <a class="button" href="https://noivos.casar.com/lethycia-e-kevin#rsvp">Confirmar presença no Casar.com <span aria-hidden="true">↗</span></a>
+      <button class="gift-more" type="button" id="gift-more" hidden>Ver mais presentes</button>
     </section>
   </main>
 
@@ -158,11 +149,10 @@
   <a class="back-top" href="#home" aria-label="Voltar ao início" hidden><span aria-hidden="true">⌃</span></a>
 
   <template id="gift-template">
-    <li class="gift">
+    <li class="gift" tabindex="-1">
       <img alt="" width="208" height="208" loading="lazy">
       <p class="gift-name"></p>
       <p class="gift-price"></p>
-      <a class="button" href="https://noivos.casar.com/lethycia-e-kevin#presentes">Presentear</a>
     </li>
   </template>
 </body>

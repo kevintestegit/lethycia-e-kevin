@@ -133,7 +133,6 @@ function appendGifts(from) {
     card.querySelector('img').src = `assets/presentes/${image}`;
     card.querySelector('.gift-name').textContent = name;
     card.querySelector('.gift-price').textContent = currency.format(cents / 100);
-    card.querySelector('a').setAttribute('aria-label', `Presentear pelo Casar.com: ${name}`);
     items.append(card);
   }
 
@@ -153,6 +152,6 @@ if (typeof gifts !== 'undefined' && gifts.length) {
     const previous = visibleGifts;
     visibleGifts += pageSize;
     appendGifts(previous);
-    giftList.children[previous]?.querySelector('a').focus();
+    giftList.children[previous]?.focus();
   });
 }
