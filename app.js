@@ -1,0 +1,158 @@
+document.documentElement.classList.add('js');
+
+const bar = document.querySelector('.site-bar');
+const backTop = document.querySelector('.back-top');
+
+function updateNavigation() {
+  bar.classList.toggle('is-scrolled', window.scrollY > 80);
+  backTop.hidden = window.scrollY < 700;
+}
+
+window.addEventListener('scroll', updateNavigation, { passive: true });
+updateNavigation();
+
+const menu = document.querySelector('#site-menu');
+const menuToggle = document.querySelector('.menu-toggle');
+const mobileMenu = window.matchMedia('(max-width: 860px)');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const menuCloseDuration = parseFloat(getComputedStyle(menu).getPropertyValue('--dropdown-close-dur'));
+let menuCloseTimer;
+
+function setMenuOpen(open, animate = true) {
+  const isOpen = menu.classList.contains('is-open');
+  window.clearTimeout(menuCloseTimer);
+  menuToggle.setAttribute('aria-expanded', String(open));
+  menuToggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  menu.inert = mobileMenu.matches && !open;
+  menu.classList.toggle('is-open', open);
+  menu.classList.toggle('is-closing', isOpen && !open && animate && !reducedMotion.matches);
+
+  if (menu.classList.contains('is-closing')) {
+    menuCloseTimer = window.setTimeout(() => menu.classList.remove('is-closing'), menuCloseDuration);
+  }
+}
+
+menuToggle.hidden = false;
+setMenuOpen(false, false);
+mobileMenu.addEventListener('change', () => setMenuOpen(false, false));
+menuToggle.addEventListener('click', () => setMenuOpen(menuToggle.getAttribute('aria-expanded') === 'false'));
+menu.addEventListener('click', (event) => {
+  if (mobileMenu.matches && event.target.closest('a')) setMenuOpen(false);
+});
+document.addEventListener('click', (event) => {
+  if (menu.classList.contains('is-open') && !bar.contains(event.target)) setMenuOpen(false);
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && menu.classList.contains('is-open')) {
+    setMenuOpen(false);
+    menuToggle.focus();
+  }
+});
+
+const wedding = Date.parse(document.querySelector('#cerimonia time').dateTime);
+const countdown = document.querySelector('#countdown');
+const countdownDate = document.querySelector('#countdown-date');
+const units = {
+  days: countdown.querySelector('[data-unit="days"]'),
+  hours: countdown.querySelector('[data-unit="hours"]'),
+  minutes: countdown.querySelector('[data-unit="minutes"]'),
+  seconds: countdown.querySelector('[data-unit="seconds"]'),
+};
+
+function updateCountdown() {
+  const remaining = Math.ceil((wedding - Date.now()) / 1000);
+  if (remaining <= 0) {
+    countdown.hidden = true;
+    countdownDate.hidden = false;
+    return false;
+  }
+
+  const values = {
+    days: Math.floor(remaining / 86400),
+    hours: Math.floor(remaining / 3600) % 24,
+    minutes: Math.floor(remaining / 60) % 60,
+    seconds: remaining % 60,
+  };
+  for (const [unit, value] of Object.entries(values)) {
+    units[unit].textContent = String(value).padStart(2, '0');
+  }
+  countdown.hidden = false;
+  countdownDate.hidden = true;
+  return true;
+}
+
+if (updateCountdown()) {
+  const timer = window.setInterval(() => {
+    if (!updateCountdown()) window.clearInterval(timer);
+  }, 1000);
+}
+
+const gallery = document.querySelector('.gallery');
+const photo = document.querySelector('#gallery-photo');
+const galleryStatus = document.querySelector('#gallery-status');
+const galleryThumbs = gallery.querySelector('.gallery-thumbs');
+const thumbnails = Array.from(galleryThumbs.querySelectorAll('button'));
+let currentPhoto = 0;
+
+function showPhoto(index) {
+  currentPhoto = (index + thumbnails.length) % thumbnails.length;
+  photo.src = thumbnails[currentPhoto].querySelector('img').src;
+  photo.alt = `Lethycia e Kevin, foto ${currentPhoto + 1} da galeria`;
+  thumbnails.forEach((button, position) => button.setAttribute('aria-pressed', String(position === currentPhoto)));
+  galleryStatus.textContent = `Foto ${currentPhoto + 1} de ${thumbnails.length}`;
+}
+
+thumbnails.forEach((button, index) => button.addEventListener('click', () => showPhoto(index)));
+gallery.querySelectorAll('[data-gallery-step]').forEach((button) => {
+  button.hidden = false;
+  button.addEventListener('click', () => showPhoto(currentPhoto + Number(button.dataset.galleryStep)));
+});
+galleryThumbs.hidden = false;
+
+const giftList = document.querySelector('#gift-list');
+const giftSort = document.querySelector('#gift-sort');
+const giftMore = document.querySelector('#gift-more');
+const giftTemplate = document.querySelector('#gift-template');
+const currency = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const alphabetical = new Intl.Collator('pt-BR', { sensitivity: 'base' });
+const pageSize = 21;
+let visibleGifts = pageSize;
+
+function orderedGifts() {
+  const sorted = gifts.slice();
+  if (giftSort.value === 'low') return sorted.sort((a, b) => a[1] - b[1]);
+  if (giftSort.value === 'high') return sorted.sort((a, b) => b[1] - a[1]);
+  return sorted.sort((a, b) => alphabetical.compare(a[0], b[0]));
+}
+
+function appendGifts(from) {
+  const items = document.createDocumentFragment();
+
+  for (const [name, cents, image] of orderedGifts().slice(from, visibleGifts)) {
+    const card = giftTemplate.content.cloneNode(true);
+    card.querySelector('img').src = `assets/presentes/${image}`;
+    card.querySelector('.gift-name').textContent = name;
+    card.querySelector('.gift-price').textContent = currency.format(cents / 100);
+    card.querySelector('a').setAttribute('aria-label', `Presentear pelo Casar.com: ${name}`);
+    items.append(card);
+  }
+
+  giftList.append(items);
+  giftMore.hidden = visibleGifts >= gifts.length;
+}
+
+if (typeof gifts !== 'undefined' && gifts.length) {
+  giftSort.closest('label').hidden = false;
+  appendGifts(0);
+  giftSort.addEventListener('change', () => {
+    visibleGifts = pageSize;
+    giftList.replaceChildren();
+    appendGifts(0);
+  });
+  giftMore.addEventListener('click', () => {
+    const previous = visibleGifts;
+    visibleGifts += pageSize;
+    appendGifts(previous);
+    giftList.children[previous]?.querySelector('a').focus();
+  });
+}
