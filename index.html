@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#a47764">
-  <meta name="description" content="Casamento de Lethycia e Kevin em 30 de janeiro de 2027. Confira a cerimônia, a recepção e a lista de presentes.">
+  <meta name="description" content="Casamento de Lethycia e Kevin em 30 de janeiro de 2027. Confira a cerimônia, a recepção, a lista de presentes e confirme sua presença.">
   <title>Lethycia e Kevin · 30 de janeiro de 2027</title>
   <link rel="stylesheet" href="styles.css">
   <script src="gifts.js" defer></script>
@@ -23,6 +23,7 @@
       <a href="#cerimonia">Cerimônia</a>
       <a href="#recepcao">Recepção</a>
       <a href="#presentes">Lista de presentes</a>
+      <a href="#rsvp">Confirme sua presença</a>
     </nav>
   </div>
 
@@ -132,6 +133,15 @@
     <section class="section container gifts" id="presentes" tabindex="-1">
       <h2 class="section-title">Lista de presentes</h2>
       <p class="gift-payment-note" hidden>Escolha um presente e pague com Pix ou cartão pelo Mercado Pago.</p>
+      <div class="gift-pix">
+        <h3>Pix direto</h3>
+        <p>Se preferir, envie o valor do presente direto pelo app do seu banco, sem passar pelo Mercado Pago.</p>
+        <div class="gift-pix-key">
+          <p>Chave Pix (celular) <strong id="gift-pix-key" data-key="+5584994815424">(84) 99481-5424</strong></p>
+          <button class="gift-payment" id="copy-pix-key" type="button" hidden>Copiar chave Pix</button>
+        </div>
+        <p class="gift-pix-status" id="gift-pix-status" role="status"></p>
+      </div>
       <a class="gift-payment gift-payment-test"
         href="https://www.mercadopago.com.br/checkout/v1/redirect?pref_id=810002430-c095409d-31ac-496a-8d9f-4a53214aedf0">Testar pagamento · R$&nbsp;1,00</a>
       <div class="gift-toolbar">
@@ -145,6 +155,13 @@
       </div>
       <ul class="gift-grid" id="gift-list"></ul>
       <button class="gift-more" type="button" id="gift-more" hidden>Ver mais presentes</button>
+    </section>
+
+    <section class="section container rsvp" id="rsvp" tabindex="-1" aria-labelledby="rsvp-title">
+      <h2 class="section-title" id="rsvp-title">Confirme sua presença</h2>
+      <a class="rsvp-form-link" href="https://docs.google.com/forms/d/e/1FAIpQLScw4Ld72ThHxK_EGyHRJdqCrnyjTKOVorjPYb9BoBr0veFtpA/viewform">Abrir no Google Forms <span aria-hidden="true">↗</span></a>
+      <iframe class="rsvp-form" title="Formulário de confirmação de presença" loading="lazy"
+        src="https://docs.google.com/forms/d/e/1FAIpQLScw4Ld72ThHxK_EGyHRJdqCrnyjTKOVorjPYb9BoBr0veFtpA/viewform?embedded=true"></iframe>
     </section>
   </main>
 

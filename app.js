@@ -114,6 +114,22 @@ const giftSort = document.querySelector('#gift-sort');
 const giftMore = document.querySelector('#gift-more');
 const giftTemplate = document.querySelector('#gift-template');
 const giftPaymentNote = document.querySelector('.gift-payment-note');
+const copyPixKey = document.querySelector('#copy-pix-key');
+
+if (copyPixKey) {
+  const pixKey = document.querySelector('#gift-pix-key');
+  const pixStatus = document.querySelector('#gift-pix-status');
+  copyPixKey.hidden = false;
+  copyPixKey.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(pixKey.dataset.key);
+      pixStatus.textContent = 'Chave Pix copiada.';
+    } catch {
+      pixStatus.textContent = 'Copie a chave Pix exibida acima.';
+    }
+  });
+}
+
 const currency = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const alphabetical = new Intl.Collator('pt-BR', { sensitivity: 'base' });
 const pageSize = 21;
