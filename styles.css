@@ -528,15 +528,9 @@ html:not(.js) .t-stagger-line {
 .gift-payment-note { margin-bottom: 20px; }
 
 .gift-pix {
-  margin-bottom: 20px;
+  margin-top: 28px;
   padding: 20px var(--gutter);
   background: var(--soft);
-}
-
-.gift-pix h3 {
-  margin: 0 0 8px;
-  color: var(--action);
-  font: 700 20px/1.35 Cinzel, Georgia, serif;
 }
 
 .gift-pix-key {
@@ -545,7 +539,6 @@ html:not(.js) .t-stagger-line {
   align-items: center;
   justify-content: center;
   gap: 12px 16px;
-  margin-top: 16px;
 }
 
 .gift-pix-key strong { display: inline-block; margin-left: 4px; }
