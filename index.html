@@ -28,8 +28,11 @@
 
   <header class="hero" id="home" tabindex="-1">
     <picture class="hero-photo">
-      <source media="(max-width: 767px)" srcset="assets/capa-mobile.webp">
-      <img src="assets/capa.webp" alt="" width="1920" height="1440" fetchpriority="high">
+      <source media="(max-width: 767px)" width="1600" height="2167"
+        srcset="assets/capa-retrato-960.webp 960w, assets/capa-retrato-1600.webp 1600w">
+      <img src="assets/capa-paisagem-1600.webp"
+        srcset="assets/capa-paisagem-1600.webp 1600w, assets/capa-paisagem-3024.webp 3024w"
+        alt="" width="3024" height="2160" fetchpriority="high">
     </picture>
     <div class="hero-content">
       <div class="monogram" aria-hidden="true">
