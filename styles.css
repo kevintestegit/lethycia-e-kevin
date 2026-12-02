@@ -445,6 +445,12 @@ section[id], main[id] { scroll-margin-top: var(--menu-height); }
 
 .gift-payment:hover { text-decoration: underline; }
 
+.gift-payment-test {
+  width: auto;
+  margin-bottom: 20px;
+  padding-inline: 16px;
+}
+
 .gift-more {
   min-height: 50px;
   margin-top: 28px;
