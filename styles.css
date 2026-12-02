@@ -393,6 +393,8 @@ section[id], main[id] { scroll-margin-top: var(--menu-height); }
 
 .gifts { max-width: 800px; padding-bottom: 88px; }
 
+.gift-payment-note { margin-bottom: 20px; }
+
 .gift-toolbar { margin-bottom: 24px; text-align: right; }
 
 .gift-toolbar select {
@@ -427,6 +429,21 @@ section[id], main[id] { scroll-margin-top: var(--menu-height); }
 .gift img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
 .gift-name { flex: 1; }
 .gift-price { color: var(--action); font-size: 24px; font-weight: 700; }
+
+.gift-payment {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 174px);
+  min-height: 44px;
+  padding: 8px;
+  border-radius: 4px;
+  background: var(--action);
+  color: var(--paper);
+  text-decoration: none;
+}
+
+.gift-payment:hover { text-decoration: underline; }
 
 .gift-more {
   min-height: 50px;

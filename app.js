@@ -113,6 +113,7 @@ const giftList = document.querySelector('#gift-list');
 const giftSort = document.querySelector('#gift-sort');
 const giftMore = document.querySelector('#gift-more');
 const giftTemplate = document.querySelector('#gift-template');
+const giftPaymentNote = document.querySelector('.gift-payment-note');
 const currency = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const alphabetical = new Intl.Collator('pt-BR', { sensitivity: 'base' });
 const pageSize = 21;
@@ -128,11 +129,18 @@ function orderedGifts() {
 function appendGifts(from) {
   const items = document.createDocumentFragment();
 
-  for (const [name, cents, image] of orderedGifts().slice(from, visibleGifts)) {
+  for (const [name, cents, image, checkout] of orderedGifts().slice(from, visibleGifts)) {
     const card = giftTemplate.content.cloneNode(true);
     card.querySelector('img').src = `assets/presentes/${image}`;
     card.querySelector('.gift-name').textContent = name;
     card.querySelector('.gift-price').textContent = currency.format(cents / 100);
+    if (checkout) {
+      const payment = card.querySelector('.gift-payment');
+      payment.href = checkout;
+      payment.setAttribute('aria-label', `Presentear: ${name}`);
+      payment.hidden = false;
+      giftPaymentNote.hidden = false;
+    }
     items.append(card);
   }
 
