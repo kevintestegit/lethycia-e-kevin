@@ -324,21 +324,30 @@ section[id], main[id] { scroll-margin-top: var(--menu-height); }
 }
 
 .section-copy p + p { margin-top: 22px; }
-.gallery { max-width: 664px; margin-inline: auto; }
+.gallery {
+  max-width: 664px;
+  margin-inline: auto;
+  container-type: inline-size;
+}
 
 .gallery-stage {
+  --gallery-height: min(498px, 133.333cqw);
+  --photo-height: var(--gallery-height);
   --icon-swap-dur: 400ms;
   --icon-swap-blur: 2px;
   --icon-swap-start-scale: .985;
   --icon-swap-ease: ease-in-out;
   display: grid;
   position: relative;
-  background: var(--soft);
 }
 
-.gallery-stage img {
+.gallery-stage:has(.is-current[data-landscape]) {
+  --photo-height: min(var(--gallery-height), 75cqw);
+}
+
+.gallery-stage > img {
   width: 100%;
-  height: min(430px, 110vw);
+  height: var(--gallery-height);
   object-fit: contain;
 }
 
@@ -364,52 +373,45 @@ section[id], main[id] { scroll-margin-top: var(--menu-height); }
   .t-icon-swap .t-icon { transition: none !important; }
 }
 
-.gallery-stage button {
+.gallery-playback {
   position: absolute;
-  top: calc(50% - 22px);
-  display: grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
+  z-index: 1;
+  inset: 0;
+  padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: #392d27;
-  color: var(--paper);
-  font-size: 30px;
-  line-height: 1;
-}
-
-.gallery-stage button:first-of-type { left: 10px; }
-.gallery-stage button:last-of-type { right: 10px; }
-.gallery-stage button:hover { background: var(--action); }
-
-.gallery-thumbs {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.gallery-thumbs button {
-  padding: 2px;
-  border: 2px solid transparent;
   background: transparent;
 }
 
+.gallery-thumbs {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: calc((var(--gallery-height) - var(--photo-height)) / 2 + 6px);
+  left: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.gallery-thumbs button {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid var(--paper);
+  background: transparent;
+  opacity: .6;
+  pointer-events: auto;
+}
+
 .gallery-thumbs button:hover,
-.gallery-thumbs button[aria-pressed="true"] { border-color: var(--action); }
+.gallery-thumbs button:focus-visible,
+.gallery-thumbs button[aria-pressed="true"] {
+  position: relative;
+  z-index: 1;
+  opacity: 1;
+}
 
 .gallery-thumbs img { object-fit: cover; }
-
-.gallery-playback {
-  min-height: 44px;
-  margin-top: 4px;
-  padding: 0 12px;
-  border: 0;
-  background: none;
-  color: var(--ink);
-  text-decoration: underline;
-}
 
 .venue-map iframe {
   display: block;

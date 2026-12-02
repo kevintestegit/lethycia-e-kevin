@@ -125,15 +125,11 @@ if (galleryPlayback) {
 
   function setGalleryPaused(paused) {
     galleryPaused = paused;
-    galleryPlayback.textContent = paused ? 'Reproduzir galeria' : 'Pausar galeria';
+    galleryPlayback.setAttribute('aria-label', paused ? 'Reproduzir galeria' : 'Pausar galeria');
     scheduleNextPhoto();
   }
 
   thumbnails.forEach((button, index) => button.addEventListener('click', () => showPhoto(index)));
-  gallery.querySelectorAll('[data-gallery-step]').forEach((button) => {
-    button.hidden = false;
-    button.addEventListener('click', () => showPhoto(currentPhoto + Number(button.dataset.galleryStep)));
-  });
   galleryThumbs.hidden = false;
   galleryPlayback.hidden = false;
   setGalleryPaused(galleryPaused);
