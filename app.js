@@ -49,6 +49,21 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+const revealBlocks = document.querySelectorAll('.t-stagger');
+
+if ('IntersectionObserver' in window && !reducedMotion.matches) {
+  const revealObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-shown');
+      revealObserver.unobserve(entry.target);
+    }
+  }, { threshold: 0.4 });
+  revealBlocks.forEach((block) => revealObserver.observe(block));
+} else {
+  revealBlocks.forEach((block) => block.classList.add('is-shown'));
+}
+
 const wedding = Date.parse(document.querySelector('#cerimonia time').dateTime);
 const countdown = document.querySelector('#countdown');
 const countdownDate = document.querySelector('#countdown-date');
@@ -58,6 +73,47 @@ const units = {
   minutes: countdown.querySelector('[data-unit="minutes"]'),
   seconds: countdown.querySelector('[data-unit="seconds"]'),
 };
+
+function setCountNumber(element, value) {
+  const next = String(value).padStart(2, '0');
+  if (element.dataset.count === undefined) {
+    element.dataset.count = next;
+    element.textContent = next;
+    return;
+  }
+
+  const prev = element.dataset.count;
+  element.dataset.count = next;
+  if (prev === next) return;
+
+  element.style.setProperty('--subtle-dir', value < Number(prev) ? '-1' : '1');
+  element.setAttribute('aria-label', next);
+  element.classList.remove('is-animating');
+  element.replaceChildren();
+  const sameLength = prev.length === next.length;
+  [...next].forEach((digit, index) => {
+    if (sameLength && prev[index] === digit) {
+      element.append(digit);
+      return;
+    }
+    const slot = document.createElement('span');
+    slot.className = 't-subtle-slot';
+    if (sameLength) {
+      const old = document.createElement('span');
+      old.className = 't-subtle-old';
+      old.setAttribute('aria-hidden', 'true');
+      old.textContent = prev[index];
+      slot.append(old);
+    }
+    const fresh = document.createElement('span');
+    fresh.className = 't-subtle-new';
+    fresh.textContent = digit;
+    slot.append(fresh);
+    element.append(slot);
+  });
+  void element.offsetHeight;
+  element.classList.add('is-animating');
+}
 
 function updateCountdown() {
   const remaining = Math.ceil((wedding - Date.now()) / 1000);
@@ -74,7 +130,7 @@ function updateCountdown() {
     seconds: remaining % 60,
   };
   for (const [unit, value] of Object.entries(values)) {
-    units[unit].textContent = String(value).padStart(2, '0');
+    setCountNumber(units[unit], value);
   }
   countdown.hidden = false;
   countdownDate.hidden = true;
