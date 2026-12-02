@@ -88,26 +88,80 @@ if (updateCountdown()) {
 }
 
 const gallery = document.querySelector('.gallery');
-const photo = document.querySelector('#gallery-photo');
-const galleryStatus = document.querySelector('#gallery-status');
-const galleryThumbs = gallery.querySelector('.gallery-thumbs');
-const thumbnails = Array.from(galleryThumbs.querySelectorAll('button'));
-let currentPhoto = 0;
+const galleryPlayback = gallery.querySelector('.gallery-playback');
 
-function showPhoto(index) {
-  currentPhoto = (index + thumbnails.length) % thumbnails.length;
-  photo.src = thumbnails[currentPhoto].querySelector('img').src;
-  photo.alt = `Lethycia e Kevin, foto ${currentPhoto + 1} da galeria`;
-  thumbnails.forEach((button, position) => button.setAttribute('aria-pressed', String(position === currentPhoto)));
-  galleryStatus.textContent = `Foto ${currentPhoto + 1} de ${thumbnails.length}`;
+if (galleryPlayback) {
+  const galleryStage = gallery.querySelector('.gallery-stage');
+  const photos = Array.from(galleryStage.querySelectorAll('.t-icon'));
+  const galleryStatus = document.querySelector('#gallery-status');
+  const galleryThumbs = gallery.querySelector('.gallery-thumbs');
+  const thumbnails = Array.from(galleryThumbs.querySelectorAll('button'));
+  const galleryInterval = 5000;
+  let currentPhoto = 0;
+  let galleryInView = false;
+  let galleryHovered = false;
+  let galleryPaused = reducedMotion.matches;
+  let galleryTimer;
+
+  function scheduleNextPhoto() {
+    window.clearTimeout(galleryTimer);
+    const active = document.activeElement;
+    const usingControls = active !== galleryPlayback && gallery.contains(active);
+    if (galleryPaused || !galleryInView || galleryHovered || document.hidden || usingControls) return;
+    galleryTimer = window.setTimeout(() => showPhoto(currentPhoto + 1, false), galleryInterval);
+  }
+
+  function showPhoto(index, announce = true) {
+    currentPhoto = (index + photos.length) % photos.length;
+    photos.forEach((photo, position) => {
+      const selected = position === currentPhoto;
+      photo.classList.toggle('is-current', selected);
+      photo.setAttribute('aria-hidden', String(!selected));
+      thumbnails[position].setAttribute('aria-pressed', String(selected));
+    });
+    if (announce) galleryStatus.textContent = `Foto ${currentPhoto + 1} de ${photos.length}`;
+    scheduleNextPhoto();
+  }
+
+  function setGalleryPaused(paused) {
+    galleryPaused = paused;
+    galleryPlayback.textContent = paused ? 'Reproduzir galeria' : 'Pausar galeria';
+    scheduleNextPhoto();
+  }
+
+  thumbnails.forEach((button, index) => button.addEventListener('click', () => showPhoto(index)));
+  gallery.querySelectorAll('[data-gallery-step]').forEach((button) => {
+    button.hidden = false;
+    button.addEventListener('click', () => showPhoto(currentPhoto + Number(button.dataset.galleryStep)));
+  });
+  galleryThumbs.hidden = false;
+  galleryPlayback.hidden = false;
+  setGalleryPaused(galleryPaused);
+  galleryPlayback.addEventListener('click', () => setGalleryPaused(!galleryPaused));
+  reducedMotion.addEventListener('change', (event) => {
+    if (event.matches) setGalleryPaused(true);
+  });
+
+  gallery.addEventListener('pointerenter', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    galleryHovered = true;
+    scheduleNextPhoto();
+  });
+  gallery.addEventListener('pointerleave', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    galleryHovered = false;
+    scheduleNextPhoto();
+  });
+  gallery.addEventListener('focusin', scheduleNextPhoto);
+  gallery.addEventListener('focusout', () => requestAnimationFrame(scheduleNextPhoto));
+  document.addEventListener('visibilitychange', scheduleNextPhoto);
+
+  const galleryObserver = new IntersectionObserver(([entry]) => {
+    galleryInView = entry.intersectionRatio >= .4;
+    scheduleNextPhoto();
+  }, { threshold: .4 });
+  galleryObserver.observe(galleryStage);
 }
-
-thumbnails.forEach((button, index) => button.addEventListener('click', () => showPhoto(index)));
-gallery.querySelectorAll('[data-gallery-step]').forEach((button) => {
-  button.hidden = false;
-  button.addEventListener('click', () => showPhoto(currentPhoto + Number(button.dataset.galleryStep)));
-});
-galleryThumbs.hidden = false;
 
 const giftList = document.querySelector('#gift-list');
 const giftSort = document.querySelector('#gift-sort');

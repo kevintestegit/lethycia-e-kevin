@@ -76,8 +76,11 @@
         <p>Será muito especial ter vocês conosco nesse dia! ❤️</p>
       </div>
       <div class="gallery" aria-label="Galeria de fotos do casal">
-        <div class="gallery-stage">
-          <img id="gallery-photo" src="assets/galeria-1.webp" alt="Lethycia e Kevin em uma foto juntos" width="960" height="1280" loading="lazy">
+        <div class="gallery-stage t-icon-swap">
+          <img class="t-icon is-current" src="assets/galeria-1.webp" alt="Lethycia e Kevin na praia" width="960" height="1280" loading="lazy">
+          <img class="t-icon" src="assets/galeria-2.webp" alt="Lethycia e Kevin em um mirante" width="960" height="1280" loading="lazy" aria-hidden="true">
+          <img class="t-icon" src="assets/galeria-3.webp" alt="Lethycia e Kevin em uma selfie" width="1280" height="960" loading="lazy" aria-hidden="true">
+          <img class="t-icon" src="assets/galeria-4.webp" alt="Lethycia e Kevin em um passeio" width="960" height="1280" loading="lazy" aria-hidden="true">
           <button type="button" data-gallery-step="-1" aria-label="Foto anterior" hidden>‹</button>
           <button type="button" data-gallery-step="1" aria-label="Próxima foto" hidden>›</button>
         </div>
@@ -95,6 +98,7 @@
             <img src="assets/galeria-4.webp" alt="" width="54" height="54" loading="lazy">
           </button>
         </div>
+        <button class="gallery-playback" type="button" hidden>Pausar galeria</button>
         <p id="gallery-status" class="sr-only" aria-live="polite"></p>
       </div>
     </section>
@@ -142,8 +146,6 @@
         </div>
         <p class="gift-pix-status" id="gift-pix-status" role="status"></p>
       </div>
-      <a class="gift-payment gift-payment-test"
-        href="https://www.mercadopago.com.br/checkout/v1/redirect?pref_id=810002430-c095409d-31ac-496a-8d9f-4a53214aedf0">Testar pagamento · R$&nbsp;1,00</a>
       <div class="gift-toolbar">
         <label for="gift-sort" hidden>Ordenar lista por
           <select id="gift-sort">
