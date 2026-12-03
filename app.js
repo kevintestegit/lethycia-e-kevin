@@ -49,6 +49,75 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+const navMarker = menu.querySelector('.nav-marker');
+const navLinks = [...menu.querySelectorAll('a[href^="#"]')];
+const navSections = navLinks
+  .map((link) => document.querySelector(link.getAttribute('href')))
+  .filter(Boolean);
+let activeNavLink = null;
+let navSpyPausedUntil = 0;
+
+function moveNavMarker(link, animate = true) {
+  if (!navMarker) return;
+  if (!link || mobileMenu.matches) {
+    navMarker.style.opacity = '0';
+    return;
+  }
+  const menuRect = menu.getBoundingClientRect();
+  const rect = link.getBoundingClientRect();
+  const place = () => {
+    navMarker.style.transform = `translate(${rect.left - menuRect.left}px, ${rect.top - menuRect.top + rect.height - 9}px)`;
+    navMarker.style.width = `${rect.width}px`;
+    navMarker.style.opacity = '1';
+  };
+  if (animate) {
+    place();
+    return;
+  }
+  const previous = navMarker.style.transition;
+  navMarker.style.transition = 'none';
+  place();
+  void navMarker.offsetWidth;
+  navMarker.style.transition = previous;
+}
+
+function setActiveNav(link, animate = true) {
+  if (!link || link === activeNavLink) return;
+  activeNavLink = link;
+  moveNavMarker(link, animate);
+}
+
+function updateActiveNav(animate = true) {
+  if (performance.now() < navSpyPausedUntil) return;
+  const probe = window.scrollY + menu.offsetHeight + 32;
+  let current = navSections[0];
+  for (const section of navSections) {
+    if (section.offsetTop <= probe) current = section;
+  }
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+    current = navSections[navSections.length - 1];
+  }
+  setActiveNav(navLinks.find((link) => link.getAttribute('href') === `#${current.id}`), animate);
+}
+
+navLinks.forEach((link) => {
+  link.addEventListener('click', () => {
+    navSpyPausedUntil = performance.now() + 700;
+    setActiveNav(link, true);
+  });
+});
+
+window.addEventListener('scroll', updateActiveNav, { passive: true });
+window.addEventListener('resize', () => {
+  activeNavLink = null;
+  updateActiveNav(false);
+});
+mobileMenu.addEventListener('change', () => {
+  activeNavLink = null;
+  updateActiveNav(false);
+});
+updateActiveNav(false);
+
 const revealBlocks = document.querySelectorAll('.t-stagger');
 
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
