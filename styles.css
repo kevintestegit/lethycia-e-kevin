@@ -225,6 +225,7 @@ html:not(.js) .t-stagger-line {
 .t-subtle-number {
   display: inline-flex;
   align-items: baseline;
+  justify-content: center;
   font-variant-numeric: tabular-nums;
 }
 .t-subtle-slot { position: relative; display: inline-block; }
