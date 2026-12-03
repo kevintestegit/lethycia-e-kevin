@@ -133,6 +133,26 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
   revealBlocks.forEach((block) => block.classList.add('is-shown'));
 }
 
+const revealSections = [...document.querySelectorAll('[data-reveal]')];
+
+if ('IntersectionObserver' in window && !reducedMotion.matches) {
+  const sectionObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-shown');
+      entry.target.addEventListener('transitionend', () => { entry.target.style.willChange = 'auto'; }, { once: true });
+      sectionObserver.unobserve(entry.target);
+    }
+  }, { threshold: 0.15 });
+  revealSections.forEach((block) => {
+    const siblings = [...block.parentElement.children].filter((el) => el.hasAttribute('data-reveal'));
+    block.style.transitionDelay = `${siblings.indexOf(block) * 60}ms`;
+    sectionObserver.observe(block);
+  });
+} else {
+  revealSections.forEach((block) => block.classList.add('is-shown'));
+}
+
 const wedding = Date.parse(document.querySelector('#cerimonia time').dateTime);
 const countdown = document.querySelector('#countdown');
 const countdownDate = document.querySelector('#countdown-date');

@@ -221,6 +221,7 @@ section[id], main[id] { scroll-margin-top: var(--menu-height); }
   will-change: transform, opacity, filter;
 }
 .t-stagger-line--2 { transition-delay: var(--stagger-stagger); }
+.t-stagger-line--3 { transition-delay: calc(var(--stagger-stagger) * 2); }
 
 .t-stagger.is-shown .t-stagger-line {
   opacity: 1;
@@ -246,6 +247,33 @@ html:not(.js) .t-stagger-line {
   opacity: 1;
   transform: none;
   filter: none;
+}
+
+/* transitions.dev — Texts reveal (blocos ao rolar) */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(var(--stagger-distance));
+  filter: blur(var(--stagger-blur));
+  transition:
+    opacity   var(--stagger-dur) var(--stagger-ease),
+    transform var(--stagger-dur) var(--stagger-ease),
+    filter    var(--stagger-dur) var(--stagger-ease);
+  will-change: transform, opacity, filter;
+}
+
+html.js [data-reveal].is-shown {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none !important;
+  }
 }
 
 /* transitions.dev — Number subtle change */

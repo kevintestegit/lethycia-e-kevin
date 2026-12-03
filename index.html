@@ -38,13 +38,13 @@
         srcset="assets/capa-paisagem-1600.webp 1600w, assets/capa-paisagem-3024.webp 3024w"
         alt="" width="3024" height="2160" fetchpriority="high">
     </picture>
-    <div class="hero-content">
-      <div class="monogram" aria-hidden="true">
+    <div class="hero-content t-stagger">
+      <div class="monogram t-stagger-line t-stagger-line--1" aria-hidden="true">
         <img src="assets/flor-topo.svg" alt="" width="113" height="239">
         <span>L</span><span class="monogram-dot"></span><span>K</span>
       </div>
-      <h1>Lethycia e Kevin</h1>
-      <time class="wedding-date" datetime="2027-01-30" aria-label="30 de janeiro de 2027">
+      <h1 class="t-stagger-line t-stagger-line--2">Lethycia e Kevin</h1>
+      <time class="wedding-date t-stagger-line t-stagger-line--3" datetime="2027-01-30" aria-label="30 de janeiro de 2027">
         <span>30</span><span aria-hidden="true">|</span><span>01</span><span aria-hidden="true">|</span><span>2027</span>
       </time>
     </div>
@@ -53,7 +53,7 @@
 
   <main id="conteudo" tabindex="-1">
     <div class="welcome container">
-      <p>Criamos esse site para compartilhar com vocês os detalhes da organização do nosso casamento. Estamos muito felizes e contamos com a presença de todos no nosso grande dia! Aqui vocês encontram as informações sobre a cerimônia, a recepção e a lista de presentes.</p>
+      <p data-reveal>Criamos esse site para compartilhar com vocês os detalhes da organização do nosso casamento. Estamos muito felizes e contamos com a presença de todos no nosso grande dia! Aqui vocês encontram as informações sobre a cerimônia, a recepção e a lista de presentes.</p>
     </div>
 
     <section class="countdown" aria-labelledby="countdown-title">
@@ -69,16 +69,16 @@
 
     <section class="section container" id="osnoivos" tabindex="-1">
       <h2 class="section-title t-stagger"><span class="t-stagger-line t-stagger-line--1">O casal</span></h2>
-      <div class="portraits">
+      <div class="portraits" data-reveal>
         <img src="assets/lethycia.webp" alt="Lethycia" width="270" height="270" loading="lazy">
         <img src="assets/kevin.webp" alt="Kevin" width="270" height="270" loading="lazy">
       </div>
-      <div class="section-copy">
+      <div class="section-copy" data-reveal>
         <p>Nossa história é feita de momentos, aprendizados, risadas e de muito companheirismo. Ao longo do caminho, crescemos juntos, enfrentamos desafios e construímos uma história que hoje nos traz até aqui.</p>
         <p>Agora, estamos vivendo um dos capítulos mais especiais das nossas vidas: o nosso casamento! Estamos preparando cada detalhe com muito carinho e queremos dividir esse momento tão importante com as pessoas que fazem parte da nossa história.</p>
         <p>Será muito especial ter vocês conosco nesse dia! ❤️</p>
       </div>
-      <div class="gallery" aria-label="Galeria de fotos do casal">
+      <div class="gallery" data-reveal aria-label="Galeria de fotos do casal">
         <div class="gallery-stage t-icon-swap">
           <img class="t-icon is-current" src="assets/galeria-1.webp" alt="Lethycia e Kevin na praia" width="960" height="1280" loading="lazy">
           <img class="t-icon" src="assets/galeria-2.webp" alt="Lethycia e Kevin em um mirante" width="960" height="1280" loading="lazy" aria-hidden="true">
@@ -106,7 +106,7 @@
 
     <section class="section container" id="cerimonia" tabindex="-1">
       <h2 class="section-title t-stagger"><span class="t-stagger-line t-stagger-line--1">Cerimônia</span></h2>
-      <div class="section-copy">
+      <div class="section-copy" data-reveal>
         <p>Com muita alegria, convidamos vocês para testemunhar o início de uma nova etapa das nossas vidas.</p>
         <p>Nossa cerimônia de casamento será realizada às <strong><time datetime="2027-01-30T15:30:00-03:00">15h30</time></strong>, na <strong>Paróquia Santo André de Soveral – Matriz de Emaús</strong>.</p>
         <p>Será um momento muito especial para nós, e queremos ter ao nosso lado as pessoas que fazem parte da nossa história.</p>
@@ -121,7 +121,7 @@
 
     <section class="section container" id="recepcao" tabindex="-1">
       <h2 class="section-title t-stagger"><span class="t-stagger-line t-stagger-line--1">Recepção</span></h2>
-      <div class="section-copy">
+      <div class="section-copy" data-reveal>
         <p>Após a cerimônia, esperamos vocês para comemorar esse momento tão especial conosco!</p>
         <p>Nossa recepção será no <strong>HD Hall</strong>, a partir das <strong><time datetime="2027-01-30T17:40:00-03:00">17h40</time></strong>.</p>
         <p><strong>Endereço:</strong><br>Rua Isaac Pimentel, 2010 – Lagoa Nova<br>Natal – RN<br>CEP 59054-310</p>
@@ -147,9 +147,9 @@
           </select>
         </label>
       </div>
-      <ul class="gift-grid" id="gift-list"></ul>
+      <ul class="gift-grid" id="gift-list" data-reveal></ul>
       <button class="gift-more" type="button" id="gift-more" hidden>Ver mais presentes</button>
-      <div class="gift-pix">
+      <div class="gift-pix" data-reveal>
         <div class="gift-pix-key">
           <p>Chave Pix (celular) <strong id="gift-pix-key" data-key="+5584994815424">(84) 99481-5424</strong></p>
           <button class="gift-payment" id="copy-pix-key" type="button" hidden>Copiar chave Pix</button>
@@ -160,7 +160,7 @@
 
     <section class="section container rsvp" id="rsvp" tabindex="-1" aria-labelledby="rsvp-title">
       <h2 class="section-title t-stagger" id="rsvp-title"><span class="t-stagger-line t-stagger-line--1">Confirme sua presença</span></h2>
-      <a class="rsvp-form-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfPH56HFjJgLrYG3b33IHX-3xqKvgfNq1a7do41K-BYGiqMyQ/viewform">Abrir no Google Forms <span aria-hidden="true">↗</span></a>
+      <a class="rsvp-form-link" data-reveal href="https://docs.google.com/forms/d/e/1FAIpQLSfPH56HFjJgLrYG3b33IHX-3xqKvgfNq1a7do41K-BYGiqMyQ/viewform">Abrir no Google Forms <span aria-hidden="true">↗</span></a>
       <iframe class="rsvp-form" title="Formulário de confirmação de presença" loading="lazy"
         src="https://docs.google.com/forms/d/e/1FAIpQLSfPH56HFjJgLrYG3b33IHX-3xqKvgfNq1a7do41K-BYGiqMyQ/viewform?embedded=true"></iframe>
     </section>
