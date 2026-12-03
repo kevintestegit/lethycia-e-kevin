@@ -276,6 +276,20 @@ html.js [data-reveal].is-shown {
   }
 }
 
+/* Scroll parallax */
+[data-parallax] {
+  transform: translate3d(0, var(--parallax-y, 0px), 0);
+  will-change: transform;
+}
+
+.hero-photo[data-parallax] {
+  transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-parallax] { transform: none !important; }
+}
+
 /* transitions.dev — Number subtle change */
 .t-subtle-number {
   display: inline-flex;

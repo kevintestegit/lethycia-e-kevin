@@ -153,6 +153,40 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
   revealSections.forEach((block) => block.classList.add('is-shown'));
 }
 
+const parallaxItems = [...document.querySelectorAll('[data-parallax]')];
+let parallaxFrame = 0;
+
+function pageTop(element) {
+  let top = 0;
+  for (let node = element; node; node = node.offsetParent) top += node.offsetTop;
+  return top;
+}
+
+function updateParallax() {
+  parallaxFrame = 0;
+  if (reducedMotion.matches) {
+    for (const element of parallaxItems) element.style.setProperty('--parallax-y', '0px');
+    return;
+  }
+  const viewportCenter = window.scrollY + window.innerHeight / 2;
+  for (const element of parallaxItems) {
+    const center = pageTop(element) + element.offsetHeight / 2;
+    const progress = (center - viewportCenter) / window.innerHeight;
+    const offset = progress * Number(element.dataset.parallax || 0) * window.innerHeight;
+    element.style.setProperty('--parallax-y', `${offset.toFixed(1)}px`);
+  }
+}
+
+function requestParallax() {
+  if (parallaxFrame) return;
+  parallaxFrame = requestAnimationFrame(updateParallax);
+}
+
+window.addEventListener('scroll', requestParallax, { passive: true });
+window.addEventListener('resize', requestParallax);
+reducedMotion.addEventListener('change', requestParallax);
+requestParallax();
+
 const wedding = Date.parse(document.querySelector('#cerimonia time').dateTime);
 const countdown = document.querySelector('#countdown');
 const countdownDate = document.querySelector('#countdown-date');
