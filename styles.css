@@ -51,18 +51,24 @@
 }
 
 html { scroll-behavior: smooth; }
-html.invite-locked { overflow: hidden; }
-
 /* Abertura do convite */
+.invite-stage {
+  position: relative;
+  height: 220vh;
+  height: 220svh;
+}
+
 .invite {
-  position: fixed;
+  --p: 0;
+  position: sticky;
+  top: 0;
   z-index: 20;
-  inset: 0;
   display: grid;
   place-items: center;
+  height: 100vh;
+  height: 100svh;
   padding: var(--gutter);
   background: radial-gradient(circle at 50% 36%, #fff, var(--soft) 64%);
-  transition: opacity 600ms var(--ease-smooth-out);
 }
 
 .invite::after {
@@ -76,20 +82,8 @@ html.invite-locked { overflow: hidden; }
   pointer-events: none;
 }
 
-.invite.is-done { opacity: 0; pointer-events: none; }
-
-.convite-visto .invite,
-html:not(.js) .invite { display: none; }
-
-.invite-trigger {
-  display: grid;
-  justify-items: center;
-  gap: 30px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--ink);
-}
+.convite-visto .invite-stage,
+html:not(.js) .invite-stage { display: none; }
 
 .invite-envelope {
   position: relative;
@@ -114,8 +108,7 @@ html:not(.js) .invite { display: none; }
   padding: 18px;
   background: var(--paper);
   box-shadow: 0 1px 6px rgb(81 107 132 / 14%);
-  transform: translateY(6%);
-  transition: transform 720ms var(--ease-smooth-out);
+  transform: translateY(calc(6% + clamp(0, (var(--p) - 0.34) * 2.1, 1) * -80%));
 }
 
 .invite-flower { width: 74px; height: auto; opacity: .85; }
@@ -151,11 +144,10 @@ html:not(.js) .invite { display: none; }
   inset: 0;
   background: linear-gradient(180deg, #fdfbf9, #f1e8e1);
   clip-path: polygon(0 0, 100% 0, 50% 56%);
+  transform: rotateX(calc(clamp(0, (var(--p) - 0.06) * 2.6, 1) * -178deg));
   transform-origin: top center;
   backface-visibility: hidden;
-  transition:
-    transform 560ms var(--ease-smooth-out),
-    opacity   300ms linear 240ms;
+  opacity: calc(1 - clamp(0, (var(--p) - 0.38) * 4, 1));
 }
 
 .invite-seal {
@@ -178,9 +170,10 @@ html:not(.js) .invite { display: none; }
     inset 0 -2px 4px rgb(77 49 38 / 30%);
   color: var(--paper);
   font: 700 20px/1 Cinzel, Georgia, serif;
-  transition:
-    transform 260ms var(--ease-smooth-out),
-    opacity   260ms linear;
+  opacity: calc(1 - clamp(0, (var(--p) - 0.02) * 6, 1));
+  transform:
+    scale(calc(1 - clamp(0, (var(--p) - 0.02) * 6, 1) * .4))
+    rotate(calc(clamp(0, (var(--p) - 0.02) * 6, 1) * -12deg));
 }
 
 .invite-seal-dot { width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
@@ -191,20 +184,11 @@ html:not(.js) .invite { display: none; }
   font-weight: 700;
   letter-spacing: .22em;
   text-transform: uppercase;
-  transition: opacity 200ms linear;
+  opacity: calc(1 - clamp(0, var(--p) * 6, 1));
 }
 
-.invite.is-opening .invite-flap { transform: rotateX(-178deg); opacity: 0; }
-.invite.is-opening .invite-letter { transform: translateY(-52%); transition-delay: 240ms; }
-.invite.is-opening .invite-seal { opacity: 0; transform: scale(.6) rotate(-12deg); }
-.invite.is-opening .invite-hint { opacity: 0; }
-
 @media (prefers-reduced-motion: reduce) {
-  .invite,
-  .invite-flap,
-  .invite-letter,
-  .invite-seal,
-  .invite-hint { transition: none !important; }
+  .invite-stage { display: none; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }

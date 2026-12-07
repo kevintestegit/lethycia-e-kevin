@@ -49,38 +49,30 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-const invite = document.querySelector('#invite');
-const inviteTrigger = document.querySelector('#invite-trigger');
+const inviteStage = document.querySelector('#invite');
 
-if (invite && inviteTrigger) {
-  if (document.documentElement.classList.contains('convite-visto')) {
-    invite.hidden = true;
-  } else {
-    document.documentElement.classList.add('invite-locked');
-    inviteTrigger.focus({ preventScroll: true });
-  }
+if (inviteStage && !reducedMotion.matches && !document.documentElement.classList.contains('convite-visto')) {
+  const invite = inviteStage.querySelector('.invite');
+  let inviteRoom = inviteStage.offsetHeight - window.innerHeight;
+  let inviteProgress = -1;
 
-  const openInvite = () => {
-    if (invite.classList.contains('is-opening') || invite.hidden) return;
-    invite.classList.add('is-opening');
-    document.documentElement.classList.remove('invite-locked');
-    try { sessionStorage.setItem('convite-aberto', '1'); } catch (error) {}
-    const revealDelay = reducedMotion.matches ? 0 : 900;
-    window.setTimeout(() => {
-      invite.classList.add('is-done');
-      document.querySelector('#home')?.focus({ preventScroll: true });
-      window.setTimeout(() => { invite.hidden = true; }, reducedMotion.matches ? 0 : 600);
-    }, revealDelay);
+  const updateInvite = () => {
+    const progress = inviteRoom > 0 ? Math.min(1, Math.max(0, window.scrollY / inviteRoom)) : 1;
+    if (progress === inviteProgress) return;
+    inviteProgress = progress;
+    invite.style.setProperty('--p', progress.toFixed(3));
+    if (progress === 1) {
+      try { sessionStorage.setItem('convite-aberto', '1'); } catch (error) {}
+    }
   };
 
-  inviteTrigger.addEventListener('click', openInvite);
-  invite.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') openInvite();
-    if (event.key === 'Tab') {
-      event.preventDefault();
-      inviteTrigger.focus();
-    }
+  window.addEventListener('scroll', updateInvite, { passive: true });
+  window.addEventListener('resize', () => {
+    inviteRoom = inviteStage.offsetHeight - window.innerHeight;
+    inviteProgress = -1;
+    updateInvite();
   });
+  updateInvite();
 }
 
 const navMarker = menu.querySelector('.nav-marker');
