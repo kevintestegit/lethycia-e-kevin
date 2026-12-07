@@ -8,32 +8,16 @@
   <title>Lethycia e Kevin · 30 de janeiro de 2027</title>
   <script>
     try {
-      if (sessionStorage.getItem('convite-aberto') === '1') document.documentElement.classList.add('convite-visto');
+      if (location.hash || sessionStorage.getItem('convite-aberto-v2') === '1') document.documentElement.classList.add('convite-visto');
     } catch (error) {}
   </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=convite-3d">
   <script src="gifts.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=convite-3d" defer></script>
 </head>
 <body>
-  <div class="invite-stage" id="invite">
-    <div class="invite" role="region" aria-label="Convite de casamento de Lethycia e Kevin">
-      <span class="invite-envelope" aria-hidden="true">
-        <span class="invite-letter">
-          <img class="invite-flower" src="assets/flor-title.svg" alt="" width="74" height="32">
-          <span class="invite-names">Lethycia <em>e</em> Kevin</span>
-          <span class="invite-date">30 de janeiro de 2027</span>
-        </span>
-        <span class="invite-pocket"></span>
-        <span class="invite-flap"></span>
-        <span class="invite-seal">L<span class="invite-seal-dot"></span>K</span>
-      </span>
-      <span class="invite-hint" aria-hidden="true">Role para abrir o convite</span>
-    </div>
-  </div>
-
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <div class="site-bar">
@@ -51,26 +35,42 @@
     </nav>
   </div>
 
-  <header class="hero" id="home" tabindex="-1">
-    <picture class="hero-photo" data-parallax="-0.12">
-      <source media="(max-width: 767px)" width="1600" height="2167"
-        srcset="assets/capa-retrato-960.webp 960w, assets/capa-retrato-1600.webp 1600w">
-      <img src="assets/capa-paisagem-1600.webp"
-        srcset="assets/capa-paisagem-1600.webp 1600w, assets/capa-paisagem-3024.webp 3024w"
-        alt="" width="3024" height="2160" fetchpriority="high">
-    </picture>
-    <div class="hero-content t-stagger" data-parallax="0.04">
-      <div class="monogram t-stagger-line t-stagger-line--1" aria-hidden="true">
-        <img src="assets/flor-topo.svg" alt="" width="113" height="239">
-        <span>L</span><span class="monogram-dot"></span><span>K</span>
+  <div class="invite-stage" id="invite">
+    <div class="invite">
+      <div class="invite-back invite-envelope" aria-hidden="true"></div>
+      <header class="hero">
+        <picture class="hero-photo" data-parallax="-0.12">
+          <source media="(max-width: 767px)" width="1600" height="2167"
+            srcset="assets/capa-retrato-960.webp 960w, assets/capa-retrato-1600.webp 1600w">
+          <img src="assets/capa-paisagem-1600.webp"
+            srcset="assets/capa-paisagem-1600.webp 1600w, assets/capa-paisagem-3024.webp 3024w"
+            alt="" width="3024" height="2160" fetchpriority="high">
+        </picture>
+        <div class="hero-content" data-parallax="0.04">
+          <div class="monogram" aria-hidden="true">
+            <img src="assets/flor-topo.svg" alt="" width="113" height="239">
+            <span>L</span><span class="monogram-dot"></span><span>K</span>
+          </div>
+          <h1>Lethycia e Kevin</h1>
+          <time class="wedding-date" datetime="2027-01-30" aria-label="30 de janeiro de 2027">
+            <span>30</span><span aria-hidden="true">|</span><span>01</span><span aria-hidden="true">|</span><span>2027</span>
+          </time>
+        </div>
+        <img class="paper-edge" src="assets/efeito-papel.svg" alt="" width="1920" height="133">
+      </header>
+      <div class="invite-pocket invite-envelope" aria-hidden="true">
+        <span></span>
+        <img src="assets/flor-title.svg" alt="" width="111" height="48">
       </div>
-      <h1 class="t-stagger-line t-stagger-line--2">Lethycia e Kevin</h1>
-      <time class="wedding-date t-stagger-line t-stagger-line--3" datetime="2027-01-30" aria-label="30 de janeiro de 2027">
-        <span>30</span><span aria-hidden="true">|</span><span>01</span><span aria-hidden="true">|</span><span>2027</span>
-      </time>
+      <div class="invite-flap invite-envelope" aria-hidden="true">
+        <span class="invite-flap-outer"></span>
+        <span class="invite-flap-inner"></span>
+      </div>
+      <span class="invite-seal" aria-hidden="true">L·K</span>
+      <p class="invite-hint">Role para abrir o convite <span aria-hidden="true">↓</span></p>
     </div>
-    <img class="paper-edge" src="assets/efeito-papel.svg" alt="" width="1920" height="133">
-  </header>
+    <span class="home-anchor" id="home" tabindex="-1"></span>
+  </div>
 
   <main id="conteudo" tabindex="-1">
     <div class="welcome container">

@@ -2,10 +2,12 @@ document.documentElement.classList.add('js');
 
 const bar = document.querySelector('.site-bar');
 const backTop = document.querySelector('.back-top');
+const homeAnchor = document.querySelector('#home');
 
 function updateNavigation() {
-  bar.classList.toggle('is-scrolled', window.scrollY > 80);
-  backTop.hidden = window.scrollY < 700;
+  const homeTop = homeAnchor.offsetTop;
+  bar.classList.toggle('is-scrolled', window.scrollY > homeTop + 80);
+  backTop.hidden = window.scrollY < homeTop + 700;
 }
 
 window.addEventListener('scroll', updateNavigation, { passive: true });
@@ -50,52 +52,100 @@ document.addEventListener('keydown', (event) => {
 });
 
 const inviteStage = document.querySelector('#invite');
+const root = document.documentElement;
 
-if (inviteStage && !reducedMotion.matches && !document.documentElement.classList.contains('convite-visto')) {
+if (inviteStage && !reducedMotion.matches && !root.classList.contains('convite-visto')) {
   const invite = inviteStage.querySelector('.invite');
-  // Cada fase anda de 0 a 1 dentro do seu trecho do scroll.
-  const phases = {
-    seal: [0, 0.1],
-    flap: [0.06, 0.3],
-    rise: [0.28, 0.52],
-    drop: [0.5, 0.7],
-    zoom: [0.66, 0.92],
-    fade: [0.84, 1],
-  };
-  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
-  let inviteRoom = 0;
-  let inviteProgress = -1;
-  let inviteFrame = 0;
+  const hero = invite.querySelector('.hero');
+  const pocket = invite.querySelector('.invite-pocket');
+  root.classList.add('invite-ready');
 
-  const measureInvite = () => {
-    inviteRoom = inviteStage.offsetHeight - invite.offsetHeight;
+  const phase = (progress, start, end) => {
+    const t = Math.max(0, Math.min(1, (progress - start) / (end - start)));
+    return t * t * (3 - 2 * t);
   };
+  const lerp = (start, end, t) => start + (end - start) * t;
+  let frame;
+  let size;
 
-  const updateInvite = () => {
-    inviteFrame = 0;
-    const progress = inviteRoom > 0 ? Math.min(1, Math.max(0, window.scrollY / inviteRoom)) : 1;
-    if (progress === inviteProgress) return;
-    inviteProgress = progress;
-    for (const [name, [start, end]] of Object.entries(phases)) {
-      const t = Math.min(1, Math.max(0, (progress - start) / (end - start)));
-      invite.style.setProperty(`--${name}`, ease(t).toFixed(4));
+  function measureInvite() {
+    size = {
+      room: inviteStage.offsetHeight - invite.offsetHeight,
+      width: hero.offsetWidth,
+      height: hero.offsetHeight,
+      pocketWidth: pocket.offsetWidth,
+      pocketHeight: pocket.offsetHeight,
+      pocketTop: pocket.offsetTop,
+    };
+  }
+
+  function updateInvite() {
+    frame = 0;
+    if (!root.classList.contains('invite-ready')) return;
+    const { room, width, height, pocketWidth, pocketHeight, pocketTop } = size;
+    const progress = room > 0 ? Math.max(0, Math.min(1, window.scrollY / room)) : 1;
+    const done = progress >= 1;
+    invite.classList.toggle('is-done', done);
+    root.classList.toggle('invite-opening', progress < .98);
+    updateNavigation();
+
+    if (done) {
+      if (!root.classList.contains('convite-concluido')) {
+        root.classList.add('convite-concluido');
+        try { sessionStorage.setItem('convite-aberto-v2', '1'); } catch {}
+      }
+      return;
     }
-    invite.classList.toggle('is-open', progress > (phases.flap[0] + phases.flap[1]) / 2);
-    invite.classList.toggle('is-done', progress >= 1);
-    if (progress >= 1) {
-      try { sessionStorage.setItem('convite-aberto', '1'); } catch (error) {}
-    }
-  };
 
-  const requestInvite = () => {
-    if (!inviteFrame) inviteFrame = requestAnimationFrame(updateInvite);
-  };
+    const seal = phase(progress, 0, .20);
+    const flap = phase(progress, .07, .46);
+    const extract = phase(progress, .40, .74);
+    const exit = phase(progress, .65, .94);
+    const expand = phase(progress, .69, 1);
+    invite.style.setProperty('--seal', seal);
+    invite.style.setProperty('--flap', flap);
+    invite.style.setProperty('--open-room', flap * (1 - exit));
+    invite.style.setProperty('--envelope-exit', exit);
+    invite.classList.toggle('is-open', flap > .5);
+
+    // A própria capa aparece recortada como cartão. O recorte some no fim, sem trocar de elemento.
+    const cardWidth = lerp(pocketWidth * .90, width, expand);
+    const cardHeight = lerp(pocketHeight * .86, height, expand);
+    const cardTop = lerp(pocketTop + pocketHeight * (.13 - .58 * extract) + innerHeight * .05 * flap, 0, expand);
+    const scale = Math.max(cardWidth / width, cardHeight / height);
+    const cropX = Math.max(0, (width - cardWidth / scale) / 2);
+    const cropY = Math.max(0, (height - cardHeight / scale) / 2);
+    const x = (width - width * scale) / 2;
+    const y = cardTop - cropY * scale;
+    invite.style.setProperty('--invite-card-transform', `translate3d(${x}px, ${y}px, 0) scale(${scale})`);
+    invite.style.setProperty('--invite-card-clip', seal < .05
+      ? 'inset(50%)'
+      : `inset(${cropY}px ${cropX}px round ${4 * (1 - expand)}px)`);
+  }
+
+  function requestInvite() {
+    if (!frame) frame = requestAnimationFrame(updateInvite);
+  }
 
   window.addEventListener('scroll', requestInvite, { passive: true });
-  window.addEventListener('resize', () => {
+  const observer = new ResizeObserver(() => {
+    if (invite.classList.contains('is-done')) invite.classList.remove('is-done');
     measureInvite();
-    inviteProgress = -1;
+    updateInvite();
+  });
+  observer.observe(invite);
+  window.addEventListener('resize', () => {
+    invite.classList.remove('is-done');
+    measureInvite();
     requestInvite();
+  });
+  reducedMotion.addEventListener('change', (event) => {
+    if (!event.matches) return;
+    const offset = Math.max(0, window.scrollY - size.room);
+    observer.disconnect();
+    root.classList.remove('invite-ready', 'invite-opening');
+    window.scrollTo({ top: offset, behavior: 'instant' });
+    updateNavigation();
   });
   measureInvite();
   updateInvite();

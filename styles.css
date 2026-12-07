@@ -52,156 +52,146 @@
 
 html { scroll-behavior: smooth; }
 /* Abertura do convite */
-/* Fases (0..1) vêm do app.js: --seal, --flap, --rise, --drop, --zoom, --fade */
-.invite-stage {
-  position: relative;
-  z-index: 20;
-  height: 320vh;
-  height: 320svh;
-  /* o hero entra por baixo da carta no fim da animação */
-  margin-bottom: -100vh;
-  margin-bottom: -100svh;
+.invite-stage { position: relative; }
+
+.invite-envelope, .invite-seal, .invite-hint { display: none; }
+
+.home-anchor { position: absolute; inset: 0 auto auto 0; }
+
+.invite-ready .invite-stage {
+  --invite-scroll: 240svh;
+  --envelope-width: min(82vw, 350px, 49svh);
+  --envelope-height: calc(var(--envelope-width) * 1.46);
+  --envelope-top: calc((100svh - var(--envelope-height)) / 2);
 }
 
-.invite {
-  --seal: 0; --flap: 0; --rise: 0; --drop: 0; --zoom: 0; --fade: 0;
+.invite-ready .invite-stage::after {
+  display: block;
+  height: var(--invite-scroll);
+  content: "";
+}
+
+.invite-ready .home-anchor { top: var(--invite-scroll); }
+
+.invite-ready .invite {
+  --envelope-down: calc(var(--open-room, 0) * 5svh + var(--envelope-exit, 0) * 39svh);
+  --envelope-opacity: calc(1 - var(--envelope-exit, 0));
   position: sticky;
   top: 0;
-  display: grid;
-  place-items: center;
-  height: 100vh;
-  height: 100svh;
-  overflow: hidden;
-  padding: var(--gutter);
-  background: radial-gradient(circle at 50% 40%, #fff, var(--soft) 70%);
-  opacity: calc(1 - var(--fade));
+  isolation: isolate;
+  overflow: clip;
+  background: radial-gradient(ellipse at 50% 41%, #fffaf2, #eee5d8);
 }
 
-.invite.is-done { visibility: hidden; pointer-events: none; }
+.invite-ready .hero { min-height: 100svh; }
 
-.convite-visto .invite-stage,
-html:not(.js) .invite-stage { display: none; }
+/* transitions.dev — Panel reveal, com deslocamento e recorte guiados pela rolagem. */
+.invite-ready .invite:not(.is-done) .hero {
+  z-index: 1;
+  transform-origin: top left;
+  transform: var(--invite-card-transform, none);
+  clip-path: var(--invite-card-clip, inset(50%));
+}
+
+.invite-ready .invite:not(.is-done) .hero [data-parallax] { --parallax-y: 0px !important; }
+.invite-opening .site-bar, .invite-opening .back-top { visibility: hidden; }
+
+.invite-ready .invite:not(.is-done) :is(.invite-envelope, .invite-seal, .invite-hint) {
+  display: block;
+  position: absolute;
+  pointer-events: none;
+}
 
 .invite-envelope {
-  position: relative;
-  display: block;
-  width: min(500px, 86vw);
-  aspect-ratio: 1.55;
-  perspective: 1200px;
+  top: var(--envelope-top);
+  left: 50%;
+  width: var(--envelope-width);
+  height: var(--envelope-height);
+  opacity: var(--envelope-opacity);
+  transform: translate(-50%, var(--envelope-down));
 }
 
-.invite-letter {
-  position: absolute;
-  z-index: 1;
-  top: 6%;
-  left: 5%;
-  display: grid;
-  width: 90%;
-  height: 88%;
-  align-content: center;
-  justify-items: center;
-  gap: 12px;
-  padding: 20px;
-  background: var(--paper);
-  box-shadow: 0 2px 14px rgb(81 107 132 / calc(10% + var(--drop) * 12%));
-  transform:
-    translateY(calc((var(--rise) - var(--drop)) * -72%))
-    scale(calc(1 + var(--zoom) * .45));
-}
-
-.invite-flower { width: 84px; height: auto; opacity: .85; }
-
-.invite-names {
-  color: var(--action);
-  font: 700 clamp(20px, 5.6vw, 32px)/1.2 Cinzel, Georgia, serif;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-}
-
-.invite-names em { font-size: .62em; font-style: normal; }
-
-.invite-date {
-  color: var(--ink);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-}
-
-.invite-pocket,
-.invite-flap {
-  position: absolute;
-  inset: 0;
-  filter: drop-shadow(0 14px 22px rgb(81 107 132 / 16%));
-  opacity: calc(1 - var(--drop));
+.invite-back {
+  border: 5px solid #53604a;
+  border-radius: 4px;
+  background: repeating-linear-gradient(45deg, #e0d5bd 0 1px, #eee7d8 1px 10px);
+  box-shadow: 0 18px 36px #29251b40, inset 0 0 30px #29251b40;
 }
 
 .invite-pocket {
   z-index: 2;
-  background: linear-gradient(180deg, #fdfbf9, #f2e9e2);
+  border-radius: 0 0 4px 4px;
   clip-path: polygon(0 0, 50% 46%, 100% 0, 100% 100%, 0 100%);
-  transform: translateY(calc(var(--drop) * 70%));
+  background: linear-gradient(145deg, #737f60, #4a573f);
+}
+
+.invite-pocket span {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 100%, 50% 43%, 100% 100%);
+  background: linear-gradient(160deg, #899373, #4c593f);
+}
+
+.invite-pocket img {
+  position: absolute;
+  right: 12%;
+  bottom: 7%;
+  width: 38%;
+  height: auto;
+  filter: brightness(0) invert(1);
+  opacity: .48;
 }
 
 .invite-flap {
   z-index: 3;
-  background: linear-gradient(180deg, #f6eee8, #eadfd6);
-  clip-path: polygon(0 0, 100% 0, 50% 58%);
+  height: calc(var(--envelope-height) * .46);
   transform-origin: top center;
-  transform:
-    translateY(calc(var(--drop) * 70%))
-    rotateX(calc(var(--flap) * 180deg));
+  transform-style: preserve-3d;
+  transform: translate(-50%, var(--envelope-down)) perspective(1100px) rotateX(calc(var(--flap, 0) * 180deg));
 }
 
-/* aba aberta passa para trás da carta */
 .invite.is-open .invite-flap { z-index: 0; }
 
-.invite-seal {
+.invite-flap span {
   position: absolute;
-  z-index: 4;
-  top: 54%;
-  left: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  width: 64px;
-  height: 64px;
-  margin: -32px 0 0 -32px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 34% 30%, #c99a83, var(--clay) 55%, #8d5f4b);
-  box-shadow:
-    0 2px 5px rgb(77 49 38 / 32%),
-    inset 0 1px 2px rgb(255 255 255 / 35%),
-    inset 0 -2px 4px rgb(77 49 38 / 30%);
-  color: var(--paper);
-  font: 700 21px/1 Cinzel, Georgia, serif;
-  opacity: calc(1 - var(--seal));
-  transform:
-    translateY(calc(var(--seal) * 24px))
-    scale(calc(1 - var(--seal) * .35))
-    rotate(calc(var(--seal) * -14deg));
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  backface-visibility: hidden;
 }
 
-.invite-seal-dot { width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+.invite-flap-outer { background: linear-gradient(160deg, #8b9677, #536149); }
+
+.invite-flap-inner {
+  background: linear-gradient(160deg, #eee7d8, #baae92);
+  transform: rotateY(180deg);
+}
+
+.invite-seal {
+  z-index: 4;
+  top: calc(var(--envelope-top) + var(--envelope-height) * .46);
+  left: 50%;
+  width: clamp(44px, 14vw, 60px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #dfc186, #ac8247 68%, #76552f);
+  box-shadow: 0 3px 9px #29251b66, inset 0 0 0 4px #fff4ca33;
+  color: #4f361d;
+  font: 700 18px/1 Cinzel, Georgia, serif;
+  align-content: center;
+  text-align: center;
+  opacity: calc(1 - var(--seal, 0));
+  transform: translate(-50%, calc(-50% + var(--seal, 0) * 24px)) rotate(calc(var(--seal, 0) * -14deg));
+}
 
 .invite-hint {
-  position: absolute;
-  bottom: max(28px, 6vh);
-  left: 0;
-  right: 0;
-  color: var(--action);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .22em;
+  inset: auto 0 max(16px, 5svh);
+  color: #58513a;
+  font-size: 14px;
   text-align: center;
-  text-transform: uppercase;
-  opacity: calc(1 - var(--seal));
+  opacity: calc(1 - var(--seal, 0));
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .invite-stage { display: none; }
-}
+.invite-hint span { display: block; margin-top: 4px; }
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
