@@ -6,6 +6,11 @@
   <meta name="theme-color" content="#a47764">
   <meta name="description" content="Casamento de Lethycia e Kevin em 30 de janeiro de 2027. Confira a cerimônia, a recepção, a lista de presentes e confirme sua presença.">
   <title>Lethycia e Kevin · 30 de janeiro de 2027</title>
+  <script>
+    try {
+      if (sessionStorage.getItem('convite-aberto') === '1') document.documentElement.classList.add('convite-visto');
+    } catch (error) {}
+  </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
@@ -13,6 +18,22 @@
   <script src="app.js" defer></script>
 </head>
 <body>
+  <div class="invite" id="invite" role="dialog" aria-modal="true" aria-label="Convite de casamento de Lethycia e Kevin">
+    <button class="invite-trigger" id="invite-trigger" type="button" aria-label="Abrir o convite de Lethycia e Kevin">
+      <span class="invite-envelope">
+        <span class="invite-letter" aria-hidden="true">
+          <img class="invite-flower" src="assets/flor-title.svg" alt="" width="74" height="32">
+          <span class="invite-names">Lethycia <em>e</em> Kevin</span>
+          <span class="invite-date">30 de janeiro de 2027</span>
+        </span>
+        <span class="invite-pocket" aria-hidden="true"></span>
+        <span class="invite-flap" aria-hidden="true"></span>
+        <span class="invite-seal" aria-hidden="true">L<span class="invite-seal-dot"></span>K</span>
+      </span>
+      <span class="invite-hint">Toque para abrir o convite</span>
+    </button>
+  </div>
+
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <div class="site-bar">
