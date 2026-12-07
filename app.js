@@ -53,25 +53,51 @@ const inviteStage = document.querySelector('#invite');
 
 if (inviteStage && !reducedMotion.matches && !document.documentElement.classList.contains('convite-visto')) {
   const invite = inviteStage.querySelector('.invite');
-  let inviteRoom = inviteStage.offsetHeight - window.innerHeight;
+  // Cada fase anda de 0 a 1 dentro do seu trecho do scroll.
+  const phases = {
+    seal: [0, 0.1],
+    flap: [0.06, 0.3],
+    rise: [0.28, 0.52],
+    drop: [0.5, 0.7],
+    zoom: [0.66, 0.92],
+    fade: [0.84, 1],
+  };
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+  let inviteRoom = 0;
   let inviteProgress = -1;
+  let inviteFrame = 0;
+
+  const measureInvite = () => {
+    inviteRoom = inviteStage.offsetHeight - invite.offsetHeight;
+  };
 
   const updateInvite = () => {
+    inviteFrame = 0;
     const progress = inviteRoom > 0 ? Math.min(1, Math.max(0, window.scrollY / inviteRoom)) : 1;
     if (progress === inviteProgress) return;
     inviteProgress = progress;
-    invite.style.setProperty('--p', progress.toFixed(3));
-    if (progress === 1) {
+    for (const [name, [start, end]] of Object.entries(phases)) {
+      const t = Math.min(1, Math.max(0, (progress - start) / (end - start)));
+      invite.style.setProperty(`--${name}`, ease(t).toFixed(4));
+    }
+    invite.classList.toggle('is-open', progress > (phases.flap[0] + phases.flap[1]) / 2);
+    invite.classList.toggle('is-done', progress >= 1);
+    if (progress >= 1) {
       try { sessionStorage.setItem('convite-aberto', '1'); } catch (error) {}
     }
   };
 
-  window.addEventListener('scroll', updateInvite, { passive: true });
+  const requestInvite = () => {
+    if (!inviteFrame) inviteFrame = requestAnimationFrame(updateInvite);
+  };
+
+  window.addEventListener('scroll', requestInvite, { passive: true });
   window.addEventListener('resize', () => {
-    inviteRoom = inviteStage.offsetHeight - window.innerHeight;
+    measureInvite();
     inviteProgress = -1;
-    updateInvite();
+    requestInvite();
   });
+  measureInvite();
   updateInvite();
 }
 

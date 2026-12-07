@@ -52,35 +52,32 @@
 
 html { scroll-behavior: smooth; }
 /* Abertura do convite */
+/* Fases (0..1) vêm do app.js: --seal, --flap, --rise, --drop, --zoom, --fade */
 .invite-stage {
   position: relative;
-  height: 220vh;
-  height: 220svh;
+  z-index: 20;
+  height: 320vh;
+  height: 320svh;
+  /* o hero entra por baixo da carta no fim da animação */
+  margin-bottom: -100vh;
+  margin-bottom: -100svh;
 }
 
 .invite {
-  --p: 0;
+  --seal: 0; --flap: 0; --rise: 0; --drop: 0; --zoom: 0; --fade: 0;
   position: sticky;
   top: 0;
-  z-index: 20;
   display: grid;
   place-items: center;
   height: 100vh;
   height: 100svh;
+  overflow: hidden;
   padding: var(--gutter);
-  background: radial-gradient(circle at 50% 36%, #fff, var(--soft) 64%);
+  background: radial-gradient(circle at 50% 40%, #fff, var(--soft) 70%);
+  opacity: calc(1 - var(--fade));
 }
 
-.invite::after {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 90px;
-  background: url("assets/efeito-papel.svg") center bottom / cover no-repeat;
-  content: "";
-  pointer-events: none;
-}
+.invite.is-done { visibility: hidden; pointer-events: none; }
 
 .convite-visto .invite-stage,
 html:not(.js) .invite-stage { display: none; }
@@ -88,34 +85,35 @@ html:not(.js) .invite-stage { display: none; }
 .invite-envelope {
   position: relative;
   display: block;
-  width: min(360px, 84vw);
-  aspect-ratio: 1.6;
-  perspective: 900px;
-  filter: drop-shadow(0 16px 28px rgb(81 107 132 / 16%));
+  width: min(500px, 86vw);
+  aspect-ratio: 1.55;
+  perspective: 1200px;
 }
 
 .invite-letter {
   position: absolute;
   z-index: 1;
-  top: 7%;
-  left: 6%;
+  top: 6%;
+  left: 5%;
   display: grid;
-  width: 88%;
-  height: 86%;
+  width: 90%;
+  height: 88%;
   align-content: center;
   justify-items: center;
-  gap: 10px;
-  padding: 18px;
+  gap: 12px;
+  padding: 20px;
   background: var(--paper);
-  box-shadow: 0 1px 6px rgb(81 107 132 / 14%);
-  transform: translateY(calc(6% + clamp(0, (var(--p) - 0.34) * 2.1, 1) * -80%));
+  box-shadow: 0 2px 14px rgb(81 107 132 / calc(10% + var(--drop) * 12%));
+  transform:
+    translateY(calc((var(--rise) - var(--drop)) * -72%))
+    scale(calc(1 + var(--zoom) * .45));
 }
 
-.invite-flower { width: 74px; height: auto; opacity: .85; }
+.invite-flower { width: 84px; height: auto; opacity: .85; }
 
 .invite-names {
   color: var(--action);
-  font: 700 clamp(20px, 5.4vw, 26px)/1.2 Cinzel, Georgia, serif;
+  font: 700 clamp(20px, 5.6vw, 32px)/1.2 Cinzel, Georgia, serif;
   letter-spacing: .06em;
   text-transform: uppercase;
 }
@@ -124,44 +122,52 @@ html:not(.js) .invite-stage { display: none; }
 
 .invite-date {
   color: var(--ink);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .2em;
   text-transform: uppercase;
 }
 
-.invite-pocket {
+.invite-pocket,
+.invite-flap {
   position: absolute;
-  z-index: 2;
   inset: 0;
-  background: linear-gradient(180deg, #fdfbf9, #f4ece6);
-  clip-path: polygon(0 0, 50% 44%, 100% 0, 100% 100%, 0 100%);
+  filter: drop-shadow(0 14px 22px rgb(81 107 132 / 16%));
+  opacity: calc(1 - var(--drop));
+}
+
+.invite-pocket {
+  z-index: 2;
+  background: linear-gradient(180deg, #fdfbf9, #f2e9e2);
+  clip-path: polygon(0 0, 50% 46%, 100% 0, 100% 100%, 0 100%);
+  transform: translateY(calc(var(--drop) * 70%));
 }
 
 .invite-flap {
-  position: absolute;
   z-index: 3;
-  inset: 0;
-  background: linear-gradient(180deg, #fdfbf9, #f1e8e1);
-  clip-path: polygon(0 0, 100% 0, 50% 56%);
-  transform: rotateX(calc(clamp(0, (var(--p) - 0.06) * 2.6, 1) * -178deg));
+  background: linear-gradient(180deg, #f6eee8, #eadfd6);
+  clip-path: polygon(0 0, 100% 0, 50% 58%);
   transform-origin: top center;
-  backface-visibility: hidden;
-  opacity: calc(1 - clamp(0, (var(--p) - 0.38) * 4, 1));
+  transform:
+    translateY(calc(var(--drop) * 70%))
+    rotateX(calc(var(--flap) * 180deg));
 }
+
+/* aba aberta passa para trás da carta */
+.invite.is-open .invite-flap { z-index: 0; }
 
 .invite-seal {
   position: absolute;
   z-index: 4;
-  top: 52%;
+  top: 54%;
   left: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 2px;
-  width: 60px;
-  height: 60px;
-  margin: -30px 0 0 -30px;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
   border-radius: 50%;
   background: radial-gradient(circle at 34% 30%, #c99a83, var(--clay) 55%, #8d5f4b);
   box-shadow:
@@ -169,22 +175,28 @@ html:not(.js) .invite-stage { display: none; }
     inset 0 1px 2px rgb(255 255 255 / 35%),
     inset 0 -2px 4px rgb(77 49 38 / 30%);
   color: var(--paper);
-  font: 700 20px/1 Cinzel, Georgia, serif;
-  opacity: calc(1 - clamp(0, (var(--p) - 0.02) * 6, 1));
+  font: 700 21px/1 Cinzel, Georgia, serif;
+  opacity: calc(1 - var(--seal));
   transform:
-    scale(calc(1 - clamp(0, (var(--p) - 0.02) * 6, 1) * .4))
-    rotate(calc(clamp(0, (var(--p) - 0.02) * 6, 1) * -12deg));
+    translateY(calc(var(--seal) * 24px))
+    scale(calc(1 - var(--seal) * .35))
+    rotate(calc(var(--seal) * -14deg));
 }
 
 .invite-seal-dot { width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
 
 .invite-hint {
+  position: absolute;
+  bottom: max(28px, 6vh);
+  left: 0;
+  right: 0;
   color: var(--action);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: .22em;
+  text-align: center;
   text-transform: uppercase;
-  opacity: calc(1 - clamp(0, var(--p) * 6, 1));
+  opacity: calc(1 - var(--seal));
 }
 
 @media (prefers-reduced-motion: reduce) {
